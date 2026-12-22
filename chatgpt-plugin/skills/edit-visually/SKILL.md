@@ -7,6 +7,15 @@ description: "Edit the design of an AgentGrid app or page on its Live Canvas, wh
 
 The Live Canvas shows an AgentGrid artifact as editable design layers. Canvas tools act on the canvas the user has open in their browser, live: they see every change, and each write is one undoable step.
 
+## Check access first
+
+Before the first change in a chat, call `workspace-list_workspaces` once and keep the answer. Each workspace lists what you may do there in `capabilities` (read, write, share, publish). Reading the canvas needs only `read`. Every canvas change needs `write` in the artifact's workspace.
+
+- If you have it, go on. Create new artifacts in a workspace where you have `write`, preferring the one with `isGeneral: true`.
+- If you do not, do not call the tool that would fail. Tell the user in two lines what you can do now (read, summarize, list), what access is missing, and give them `agent.manageUrl` from the answer, where they can change it. If they are only a viewer in that workspace, a team admin has to give them edit access first.
+- Access changes apply on the next call, with no reconnect. When the user says they changed it, call `workspace-list_workspaces` again and finish the original request.
+- If a call is still refused, give the user the `manageUrl` from the error once and do not retry.
+
 ## When the user wants to edit it themselves
 
 Give them `artifactUrl` and say: open it in AgentGrid on a desktop browser and choose **Edit this artifact on the Live Canvas** from the menu. Offer to make changes there for them while they watch.

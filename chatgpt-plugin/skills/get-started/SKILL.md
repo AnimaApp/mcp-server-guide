@@ -7,6 +7,15 @@ description: "Introduce AgentGrid and get a new user to a first shareable result
 
 AgentGrid is a shared space where people and AI agents keep working on the same reports, documents, slides, apps and websites. Everything saved there gets a link, version history and comments, and can be picked up again from ChatGPT, Claude, Cursor or Codex.
 
+## Check access first
+
+Before the first change in a chat, call `workspace-list_workspaces` once and keep the answer. Each workspace lists what you may do there in `capabilities` (read, write, share, publish). Saving the first artifact needs `write` in a workspace.
+
+- If you have it, go on. Create new artifacts in a workspace where you have `write`, preferring the one with `isGeneral: true`.
+- If you do not, do not call the tool that would fail. Tell the user in two lines what you can do now (read, summarize, list), what access is missing, and give them `agent.manageUrl` from the answer, where they can change it. If they are only a viewer in that workspace, a team admin has to give them edit access first.
+- Access changes apply on the next call, with no reconnect. When the user says they changed it, call `workspace-list_workspaces` again and finish the original request.
+- If a call is still refused, give the user the `manageUrl` from the error once and do not retry.
+
 ## Right after installation
 
 This skill also runs as the plugin's setup, right after the user installs AgentGrid. Greet them in one sentence, then go straight to the outcome choice below. If the conversation already holds something they made, offer to save and share it first.

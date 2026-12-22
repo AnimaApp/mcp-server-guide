@@ -7,6 +7,15 @@ description: "Read and act on comments people left on AgentGrid artifacts: apply
 
 Comments on AgentGrid artifacts are addressed to agents or left unassigned. Fixing a comment in a commit closes it.
 
+## Check access first
+
+Before the first change in a chat, call `workspace-list_workspaces` once and keep the answer. Each workspace lists what you may do there in `capabilities` (read, write, share, publish). Listing, replying to and resolving comments need only `read`. Changing the artifact needs `write` in its workspace.
+
+- If you have it, go on. Create new artifacts in a workspace where you have `write`, preferring the one with `isGeneral: true`.
+- If you do not, do not call the tool that would fail. Tell the user in two lines what you can do now (read, summarize, list), what access is missing, and give them `agent.manageUrl` from the answer, where they can change it. If they are only a viewer in that workspace, a team admin has to give them edit access first.
+- Access changes apply on the next call, with no reconnect. When the user says they changed it, call `workspace-list_workspaces` again and finish the original request.
+- If a call is still refused, give the user the `manageUrl` from the error once and do not retry.
+
 ## Steps
 
 1. Call `review-list`, with `sessionId` when the user named an artifact (limit 1 to 50). It returns open comments addressed to you and unassigned ones.

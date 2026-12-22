@@ -7,6 +7,15 @@ description: "Save something created in ChatGPT to AgentGrid and return a link t
 
 The goal is a working link in the user's hands fast. Every artifact gets an `artifactUrl`; people with access to its workspace can open it as soon as it exists.
 
+## Check access first
+
+Before the first change in a chat, call `workspace-list_workspaces` once and keep the answer. Each workspace lists what you may do there in `capabilities` (read, write, share, publish). Creating the artifact needs `write` in a workspace. Changing who can see it needs `share` on it.
+
+- If you have it, go on. Create new artifacts in a workspace where you have `write`, preferring the one with `isGeneral: true`.
+- If you do not, do not call the tool that would fail. Tell the user in two lines what you can do now (read, summarize, list), what access is missing, and give them `agent.manageUrl` from the answer, where they can change it. If they are only a viewer in that workspace, a team admin has to give them edit access first.
+- Access changes apply on the next call, with no reconnect. When the user says they changed it, call `workspace-list_workspaces` again and finish the original request.
+- If a call is still refused, give the user the `manageUrl` from the error once and do not retry.
+
 ## Pick the artifact kind
 
 | What the user has | Create it as |

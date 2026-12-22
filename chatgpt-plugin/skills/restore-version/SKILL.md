@@ -7,6 +7,15 @@ description: "Show what changed in an AgentGrid artifact and bring back an earli
 
 Every change to an artifact is a commit. You can read any earlier version and restore it as a new commit; the history itself is never rewritten.
 
+## Check access first
+
+Before the first change in a chat, call `workspace-list_workspaces` once and keep the answer. Each workspace lists what you may do there in `capabilities` (read, write, share, publish). Showing history and changes needs only `read`. Restoring needs `write` in the artifact's workspace.
+
+- If you have it, go on. Create new artifacts in a workspace where you have `write`, preferring the one with `isGeneral: true`.
+- If you do not, do not call the tool that would fail. Tell the user in two lines what you can do now (read, summarize, list), what access is missing, and give them `agent.manageUrl` from the answer, where they can change it. If they are only a viewer in that workspace, a team admin has to give them edit access first.
+- Access changes apply on the next call, with no reconnect. When the user says they changed it, call `workspace-list_workspaces` again and finish the original request.
+- If a call is still refused, give the user the `manageUrl` from the error once and do not retry.
+
 ## Show what changed
 
 1. `artifact-explore(sessionId, action: "history")` lists commits, newest first (up to 50; continue with `cursor`). Each shows when it was made, its message and who made it.

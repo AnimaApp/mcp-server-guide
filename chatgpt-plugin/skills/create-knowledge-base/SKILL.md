@@ -7,6 +7,15 @@ description: "Create a shared knowledge base (a second brain) on AgentGrid that 
 
 A knowledge artifact is a set of linked documents that every connected agent can read before it works and update as it learns. It keeps ChatGPT, Claude, Cursor and Codex working from the same context.
 
+## Check access first
+
+Before the first change in a chat, call `workspace-list_workspaces` once and keep the answer. Each workspace lists what you may do there in `capabilities` (read, write, share, publish). Creating a knowledge base needs `write` in a workspace.
+
+- If you have it, go on. Create new artifacts in a workspace where you have `write`, preferring the one with `isGeneral: true`.
+- If you do not, do not call the tool that would fail. Tell the user in two lines what you can do now (read, summarize, list), what access is missing, and give them `agent.manageUrl` from the answer, where they can change it. If they are only a viewer in that workspace, a team admin has to give them edit access first.
+- Access changes apply on the next call, with no reconnect. When the user says they changed it, call `workspace-list_workspaces` again and finish the original request.
+- If a call is still refused, give the user the `manageUrl` from the error once and do not retry.
+
 ## Create one
 
 1. Call `artifact-create_knowledge(name: "<team or project> knowledge base")`. Pass only `name`, and `workspaceId` if the user named a workspace. Do not pass files, a framework or an artifact type: the template supplies them.
