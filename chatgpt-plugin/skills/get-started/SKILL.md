@@ -7,6 +7,10 @@ description: "Introduce AgentGrid and get a new user to a first shareable result
 
 AgentGrid is a shared space where people and AI agents keep working on the same reports, documents, slides, apps and websites. Everything saved there gets a link, version history and comments, and can be picked up again from ChatGPT, Claude, Cursor or Codex.
 
+## Right after installation
+
+This skill also runs as the plugin's setup, right after the user installs AgentGrid. Greet them in one sentence, then go straight to the outcome choice below. If the conversation already holds something they made, offer to save and share it first.
+
 ## When the user already has a task
 
 Skip this introduction. Do the task with the matching skill, then mention one next step at the end.
