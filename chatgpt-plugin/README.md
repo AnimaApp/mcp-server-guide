@@ -24,6 +24,8 @@ ChatGPT picks a skill by its `description`, so each one is written in the words 
 
 `.mcp.json` keeps the plugin's MCP connection. Keep it, with the registered URL: the platform refuses a package without it, although its "Download release ZIP" leaves it out, and changing the URL needs OpenAI support. Do not add an `apps` / `.app.json` declaration: OpenAI does not accept ZIPs with one yet.
 
+`assets/` holds the store icon: the AgentGrid mark (the 3×3 tile grid of the site's `LogoMark`) with white padding, as `logo.png` (512 px) and `composer-icon.png` (1024 px).
+
 Name only tools the ChatGPT app lists (the MCP tab of the plugin in the OpenAI platform). `artifact-publish` is still in OpenAI's review, so `publish-website` falls back to a public link when the tool is missing.
 
 ## Release

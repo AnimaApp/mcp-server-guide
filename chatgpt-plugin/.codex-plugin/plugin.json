@@ -18,7 +18,9 @@
     "shortDescription": "Share files, apps, websites",
     "supportURL": "https://support.animaapp.com/",
     "termsOfServiceURL": "https://www.animaapp.com/tos/TOS.pdf",
-    "websiteURL": "https://agentgrid.io/"
+    "websiteURL": "https://agentgrid.io/",
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/composer-icon.png"
   },
   "name": "app-6a747c2caadc8191acf784bd04153268",
   "skills": "./skills",
