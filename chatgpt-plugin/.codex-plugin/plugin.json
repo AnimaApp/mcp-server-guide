@@ -1,4 +1,5 @@
 {
+  "mcpServers": "./.mcp.json",
   "author": {
     "name": "Anima App"
   },
@@ -21,5 +22,6 @@
   },
   "name": "app-6a747c2caadc8191acf784bd04153268",
   "skills": "./skills",
-  "version": "4.1.0"
+  "version": "4.1.0",
+  "onboardingSkill": "./skills/get-started/SKILL.md"
 }

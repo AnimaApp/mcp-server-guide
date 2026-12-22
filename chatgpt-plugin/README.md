@@ -22,6 +22,8 @@ ChatGPT picks a skill by its `description`, so each one is written in the words 
 | `create-knowledge-base` | Create a shared knowledge base for my AI agents |
 | `manage-artifacts` | Make another version without changing the original |
 
+`.mcp.json` keeps the plugin's MCP connection. Keep it, with the registered URL: the platform refuses a package without it, although its "Download release ZIP" leaves it out, and changing the URL needs OpenAI support. Do not add an `apps` / `.app.json` declaration: OpenAI does not accept ZIPs with one yet.
+
 Name only tools the ChatGPT app lists (the MCP tab of the plugin in the OpenAI platform). `artifact-publish` is still in OpenAI's review, so `publish-website` falls back to a public link when the tool is missing.
 
 ## Release
