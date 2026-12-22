@@ -3,7 +3,7 @@
   "author": {
     "name": "Anima App"
   },
-  "description": "Built for GPT, Codex, Claude, Grok Bot (GrokBot), Hermes, OpenClaw, Cursor: Humans and agents work on the same Brain, live Artifacts, Docs, Reports, Slides, Apps, Websites, Designs, with Shared Context such as Second Brain with full version history and access control.",
+  "description": "Share what you create in ChatGPT and keep working on it with your team and other AI agents. Turn reports, slides, websites and apps into shared, editable projects with comments, version history and publishing to the web.",
   "interface": {
     "capabilities": [],
     "category": "Business & Operations",
@@ -13,7 +13,7 @@
     ],
     "developerName": "Anima App",
     "displayName": "AgentGrid.io - Shared Drive",
-    "longDescription": "Built for GPT, Codex, Claude, Grok Bot (GrokBot), Hermes, OpenClaw, Cursor: Humans and agents work on the same Brain, live Artifacts, Docs, Reports, Slides, Apps, Websites, Designs, with Shared Context such as Second Brain with full version history and access control.",
+    "longDescription": "Share what you create in ChatGPT and keep working on it with your team and other AI agents. Turn reports, slides, websites and apps into shared, editable projects with comments, version history and publishing to the web.",
     "privacyPolicyURL": "https://www.animaapp.com/tos/TOS.pdf",
     "shortDescription": "Share files, apps, websites",
     "supportURL": "https://support.animaapp.com/",
