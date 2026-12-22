@@ -4,6 +4,33 @@
     "name": "Anima App"
   },
   "description": "Share what you create in ChatGPT and keep working on it with your team and other AI agents. Turn reports, slides, websites and apps into shared, editable projects with comments, version history and publishing to the web.",
+  "keywords": [
+    "share",
+    "publish website",
+    "host website",
+    "website hosting",
+    "deploy website",
+    "share website",
+    "share app",
+    "share report",
+    "share presentation",
+    "shared drive",
+    "file sharing",
+    "version history",
+    "collaboration",
+    "team workspace",
+    "AI agents",
+    "knowledge base",
+    "second brain",
+    "dashboard",
+    "landing page",
+    "web app",
+    "live canvas",
+    "comments",
+    "feedback",
+    "shared link",
+    "handoff"
+  ],
   "interface": {
     "capabilities": [],
     "category": "Business & Operations",
@@ -16,7 +43,7 @@
     "displayName": "AgentGrid.io - Shared Drive",
     "longDescription": "Share what you create in ChatGPT and keep working on it with your team and other AI agents. Turn reports, slides, websites and apps into shared, editable projects with comments, version history and publishing to the web.",
     "privacyPolicyURL": "https://www.animaapp.com/tos/TOS.pdf",
-    "shortDescription": "Share AI work with your team",
+    "shortDescription": "Share & publish apps, websites",
     "supportURL": "https://support.animaapp.com/",
     "termsOfServiceURL": "https://www.animaapp.com/tos/TOS.pdf",
     "websiteURL": "https://agentgrid.io/",
@@ -30,26 +57,26 @@
     "com.openai": {
       "onboardingSkill": "./skills/get-started/SKILL.md",
       "publication": {
-        "release_notes": "Onboarding skill runs at install, a sharper subtitle and conversation starters, and listing text in Spanish, Portuguese (Brazil), German, French and Japanese.",
+        "release_notes": "Onboarding skill runs at install; discovery keywords; a subtitle and conversation starters for sharing and publishing; listing text in Spanish, Portuguese (Brazil), German, French and Japanese.",
         "translations": {
           "es-ES": {
-            "subtitle": "Comparte tu trabajo de IA",
+            "subtitle": "Comparte y publica apps y webs",
             "description": "Comparte lo que creas en ChatGPT y sigue trabajando en ello con tu equipo y otros agentes de IA. Convierte informes, presentaciones, sitios web y aplicaciones en proyectos compartidos y editables, con comentarios, historial de versiones y publicación en la web."
           },
           "pt-BR": {
-            "subtitle": "Compartilhe seu trabalho de IA",
+            "subtitle": "Compartilhe e publique sites",
             "description": "Compartilhe o que você cria no ChatGPT e continue trabalhando nisso com sua equipe e outros agentes de IA. Transforme relatórios, apresentações, sites e aplicativos em projetos compartilhados e editáveis, com comentários, histórico de versões e publicação na web."
           },
           "de-DE": {
-            "subtitle": "Teile deine KI-Arbeit im Team",
+            "subtitle": "Apps und Websites teilen",
             "description": "Teile, was du in ChatGPT erstellst, und arbeite mit deinem Team und anderen KI-Agenten daran weiter. Mach aus Berichten, Präsentationen, Websites und Apps gemeinsame, bearbeitbare Projekte mit Kommentaren, Versionsverlauf und Veröffentlichung im Web."
           },
           "fr-FR": {
-            "subtitle": "Partagez vos créations IA",
+            "subtitle": "Partagez et publiez vos sites",
             "description": "Partagez ce que vous créez dans ChatGPT et continuez à y travailler avec votre équipe et d'autres agents IA. Transformez rapports, présentations, sites web et applications en projets partagés et modifiables, avec commentaires, historique des versions et publication sur le web."
           },
           "ja-JP": {
-            "subtitle": "AIの成果をチームと共有",
+            "subtitle": "アプリやサイトを共有・公開",
             "description": "ChatGPTで作成したものを共有し、チームや他のAIエージェントと一緒に作業を続けられます。レポート、スライド、ウェブサイト、アプリを、コメント、バージョン履歴、ウェブ公開に対応した共有・編集可能なプロジェクトに変えます。"
           }
         }
