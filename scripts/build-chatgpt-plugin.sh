@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Packages chatgpt-plugin/ as the ZIP the OpenAI platform takes
+# (Plugins > AgentGrid.io - Shared Drive > Metadata & skills > Create draft from ZIP).
+#
+# The ZIP holds .codex-plugin/plugin.json and skills/ at its root, as the
+# platform's own "Download release ZIP" does. Bump "version" in plugin.json
+# before each upload.
+set -euo pipefail
+
+cd "$(dirname "$0")/../chatgpt-plugin"
+
+VERSION="$(sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p' .codex-plugin/plugin.json)"
+OUT="${1:-../dist/agentgrid-chatgpt-plugin-${VERSION}.zip}"
+
+mkdir -p "$(dirname "$OUT")"
+rm -f "$OUT"
+# -X drops extra file attributes; find+sort keeps the entry order stable.
+find .codex-plugin skills -type f ! -name '.DS_Store' | LC_ALL=C sort | zip -q -X "$OUT" -@
+
+echo "Wrote $OUT"

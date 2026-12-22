@@ -1,3 +1,4 @@
 .mcpregistry*
 .claude
 .DS_Store
+dist/
