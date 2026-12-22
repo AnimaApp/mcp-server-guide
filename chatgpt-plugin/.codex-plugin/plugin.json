@@ -8,14 +8,15 @@
     "capabilities": [],
     "category": "Business & Operations",
     "defaultPrompt": [
-      "Create a presentation card about myself and upload it to AgentGrid so that I can share it with my team.",
-      "Create a report about the dominant vibe-coding platforms in 2026 and upload it to Agent Grid."
+      "Turn this report into a page I can share with my team",
+      "Put this website online with AgentGrid",
+      "Save this to AgentGrid so I can keep working on it with another AI agent"
     ],
     "developerName": "Anima App",
     "displayName": "AgentGrid.io - Shared Drive",
     "longDescription": "Share what you create in ChatGPT and keep working on it with your team and other AI agents. Turn reports, slides, websites and apps into shared, editable projects with comments, version history and publishing to the web.",
     "privacyPolicyURL": "https://www.animaapp.com/tos/TOS.pdf",
-    "shortDescription": "Share files, apps, websites",
+    "shortDescription": "Share AI work with your team",
     "supportURL": "https://support.animaapp.com/",
     "termsOfServiceURL": "https://www.animaapp.com/tos/TOS.pdf",
     "websiteURL": "https://agentgrid.io/",
@@ -24,6 +25,35 @@
   },
   "name": "app-6a747c2caadc8191acf784bd04153268",
   "skills": "./skills",
-  "version": "4.1.0",
-  "onboardingSkill": "./skills/get-started/SKILL.md"
+  "version": "4.2.0",
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "publication": {
+        "release_notes": "Onboarding skill runs at install, a sharper subtitle and conversation starters, and listing text in Spanish, Portuguese (Brazil), German, French and Japanese.",
+        "translations": {
+          "es-ES": {
+            "subtitle": "Comparte tu trabajo de IA",
+            "description": "Comparte lo que creas en ChatGPT y sigue trabajando en ello con tu equipo y otros agentes de IA. Convierte informes, presentaciones, sitios web y aplicaciones en proyectos compartidos y editables, con comentarios, historial de versiones y publicación en la web."
+          },
+          "pt-BR": {
+            "subtitle": "Compartilhe seu trabalho de IA",
+            "description": "Compartilhe o que você cria no ChatGPT e continue trabalhando nisso com sua equipe e outros agentes de IA. Transforme relatórios, apresentações, sites e aplicativos em projetos compartilhados e editáveis, com comentários, histórico de versões e publicação na web."
+          },
+          "de-DE": {
+            "subtitle": "Teile deine KI-Arbeit im Team",
+            "description": "Teile, was du in ChatGPT erstellst, und arbeite mit deinem Team und anderen KI-Agenten daran weiter. Mach aus Berichten, Präsentationen, Websites und Apps gemeinsame, bearbeitbare Projekte mit Kommentaren, Versionsverlauf und Veröffentlichung im Web."
+          },
+          "fr-FR": {
+            "subtitle": "Partagez vos créations IA",
+            "description": "Partagez ce que vous créez dans ChatGPT et continuez à y travailler avec votre équipe et d'autres agents IA. Transformez rapports, présentations, sites web et applications en projets partagés et modifiables, avec commentaires, historique des versions et publication sur le web."
+          },
+          "ja-JP": {
+            "subtitle": "AIの成果をチームと共有",
+            "description": "ChatGPTで作成したものを共有し、チームや他のAIエージェントと一緒に作業を続けられます。レポート、スライド、ウェブサイト、アプリを、コメント、バージョン履歴、ウェブ公開に対応した共有・編集可能なプロジェクトに変えます。"
+          }
+        }
+      }
+    }
+  }
 }

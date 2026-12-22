@@ -28,6 +28,14 @@ ChatGPT picks a skill by its `description`, so each one is written in the words 
 
 Name only tools the ChatGPT app lists (the MCP tab of the plugin in the OpenAI platform). `artifact-publish` is still in OpenAI's review, so `publish-website` falls back to a public link when the tool is missing.
 
+## OpenAI-only fields
+
+In this `.codex-plugin/plugin.json` layout, the listing presentation sits under `interface`, while `onboardingSkill`, `review` and `publication` sit under `extensions["com.openai"]` ([submission docs](https://developers.openai.com/plugins/deploy/submission)).
+
+- `publication.translations`: per-locale `subtitle` (up to 30 characters) and `description`; English stays in the base fields. As of December 2026 OpenAI stores them but does not yet show them in the directory.
+- Leave out `review.test_cases` unless they need to change: omitting them keeps the cases on file, and a package that sets them makes them read-only in the dashboard. An MCP review needs exactly five positive and three negative cases.
+- Leave out `publication.countries` to keep the current country targeting.
+
 ## Release
 
 1. Bump `version` in `.codex-plugin/plugin.json`.
