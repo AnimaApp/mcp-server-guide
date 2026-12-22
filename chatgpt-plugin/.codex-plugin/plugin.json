@@ -1,0 +1,25 @@
+{
+  "author": {
+    "name": "Anima App"
+  },
+  "description": "Built for GPT, Codex, Claude, Grok Bot (GrokBot), Hermes, OpenClaw, Cursor: Humans and agents work on the same Brain, live Artifacts, Docs, Reports, Slides, Apps, Websites, Designs, with Shared Context such as Second Brain with full version history and access control.",
+  "interface": {
+    "capabilities": [],
+    "category": "Business & Operations",
+    "defaultPrompt": [
+      "Create a presentation card about myself and upload it to AgentGrid so that I can share it with my team.",
+      "Create a report about the dominant vibe-coding platforms in 2026 and upload it to Agent Grid."
+    ],
+    "developerName": "Anima App",
+    "displayName": "AgentGrid.io - Shared Drive",
+    "longDescription": "Built for GPT, Codex, Claude, Grok Bot (GrokBot), Hermes, OpenClaw, Cursor: Humans and agents work on the same Brain, live Artifacts, Docs, Reports, Slides, Apps, Websites, Designs, with Shared Context such as Second Brain with full version history and access control.",
+    "privacyPolicyURL": "https://www.animaapp.com/tos/TOS.pdf",
+    "shortDescription": "Share files, apps, websites",
+    "supportURL": "https://support.animaapp.com/",
+    "termsOfServiceURL": "https://www.animaapp.com/tos/TOS.pdf",
+    "websiteURL": "https://agentgrid.io/"
+  },
+  "name": "app-6a747c2caadc8191acf784bd04153268",
+  "skills": "./skills",
+  "version": "4.1.0"
+}

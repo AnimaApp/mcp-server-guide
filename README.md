@@ -188,6 +188,7 @@ Common issues — async generation, create-type validation, git token expiry, pu
 | `.mcp.json` | MCP server the plugin installs |
 | `server.json` | MCP Registry entry |
 | `anima/SKILL.md` | Mirror of the skill, kept in sync by CI |
+| `chatgpt-plugin/` | The AgentGrid plugin for ChatGPT: one skill per user intent; `scripts/build-chatgpt-plugin.sh` packages it |
 
 ## Additional resources
 

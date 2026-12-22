@@ -1,0 +1,33 @@
+---
+name: publish-website
+description: "Put a website, landing page, app or document online at a live public URL with AgentGrid hosting. Use for \"Put this website online\", \"Publish this app\", \"Deploy this page\", \"Host this site\", \"Make this live\", \"Take my site down\". Not for sharing with a team only (use share-artifact): publishing makes the content public to the whole web."
+---
+
+# Publish a website or app
+
+Publishing deploys the artifact's saved files to a live public URL. Anyone on the web can open it. Sharing with a team does not need it.
+
+## Steps
+
+1. Find or create the artifact.
+   - The site exists only in this chat: create it first as in share-artifact (`artifact-create` with `index.html`, or the `html` / `react` template).
+   - It is already on AgentGrid: take the `sessionId` from its URL (the last path segment) or find it with `workspace-list_artifacts`.
+2. Make sure the content is final and saved. Publishing takes the last commit; edits made in an open Live Canvas need `canvas-save` first.
+3. Publish:
+   - If the `artifact-publish` tool is available, call `artifact-publish(sessionId, mode: "webapp")` and give the user `liveUrl`.
+   - If it is not available in this chat, make the artifact viewable by anyone with the link: `artifact-update_metadata(sessionId, privacy: "public")`. Give the user `artifactUrl`, and say they can get a live URL from **Share**, then **Publish**, on the artifact's page in AgentGrid.
+4. Offer one next step: collect feedback from the team, or keep editing it.
+
+Only publish when the user asked to publish, deploy, host or put it online. Never pass `mode: "designSystem"`.
+
+## Markdown documents
+
+A markdown artifact publishes as a readable page. `liveUrl` shows `README.md`, or the first `.md` file.
+
+## Take a site down
+
+Call `artifact-unpublish(sessionId)`. The artifact and its code stay; only the live URL stops.
+
+## Failures
+
+Do not show raw error text. If publishing fails, say it in one sentence, keep the user's work, and give them `artifactUrl` so nothing is lost. If the user lacks publish rights in that workspace, say so; someone with that right can publish from the artifact's **Share** menu in AgentGrid.

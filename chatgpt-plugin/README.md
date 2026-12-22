@@ -1,0 +1,31 @@
+# AgentGrid plugin for ChatGPT
+
+The source of the AgentGrid plugin in ChatGPT (listing "AgentGrid.io - Shared Drive"). It connects to the sandboxed MCP surface, `https://api.agentgrid.io/v1/sandbox-mcp`: no shell, no Git, inline text files only.
+
+These skills live here rather than in `skills/` so the Claude Code plugin, which loads every skill under `skills/`, does not install them.
+
+## One skill per user intent
+
+ChatGPT picks a skill by its `description`, so each one is written in the words a user would type, and says which skill to use instead for nearby requests. Each `SKILL.md` stands alone: the sandbox may not reach links, so the rules a skill needs are repeated in it.
+
+| Skill | Example request |
+|---|---|
+| `get-started` | What can I do with AgentGrid? |
+| `share-artifact` | Share this report with my team / Save this somewhere I can access later |
+| `publish-website` | Put this website online |
+| `continue-with-another-agent` | I want to continue working on this in Claude |
+| `collaborate-on-artifact` | Let my team and their AI agents edit this |
+| `update-artifact` | Update the website we created last week |
+| `review-feedback` | Go through my team's comments and fix them |
+| `restore-version` | Undo the changes the last agent made |
+| `edit-visually` | I want to edit this design myself (Live Canvas) |
+| `create-knowledge-base` | Create a shared knowledge base for my AI agents |
+| `manage-artifacts` | Make another version without changing the original |
+
+Name only tools the ChatGPT app lists (the MCP tab of the plugin in the OpenAI platform). `artifact-publish` is still in OpenAI's review, so `publish-website` falls back to a public link when the tool is missing.
+
+## Release
+
+1. Bump `version` in `.codex-plugin/plugin.json`.
+2. Run `./scripts/build-chatgpt-plugin.sh`; it writes `dist/agentgrid-chatgpt-plugin-<version>.zip`.
+3. In the OpenAI platform, open the plugin, then **Metadata & skills > Create draft from ZIP**, and upload it.
