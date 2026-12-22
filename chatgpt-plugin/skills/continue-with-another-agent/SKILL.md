@@ -7,6 +7,15 @@ description: "Move work from ChatGPT to another AI agent, or pick up work anothe
 
 AgentGrid keeps one copy of the work that ChatGPT, Claude, Claude Code, Cursor and Codex can all open. Nothing is exported or pasted between tools.
 
+## Check access first
+
+Before the first change in a chat, call `workspace-list_workspaces` once and keep the answer. Each workspace lists what you may do there in `capabilities` (read, write, share, publish). Saving the work needs `write` in a workspace. Picking up work another agent started needs only `read` until you change it.
+
+- If you have it, go on. Create new artifacts in a workspace where you have `write`, preferring the one with `isGeneral: true`.
+- If you do not, do not call the tool that would fail. Tell the user in two lines what you can do now (read, summarize, list), what access is missing, and give them `agent.manageUrl` from the answer, where they can change it. If they are only a viewer in that workspace, a team admin has to give them edit access first.
+- Access changes apply on the next call, with no reconnect. When the user says they changed it, call `workspace-list_workspaces` again and finish the original request.
+- If a call is still refused, give the user the `manageUrl` from the error once and do not retry.
+
 ## Hand off from ChatGPT
 
 1. Save the current work to AgentGrid, as in share-artifact, unless it is already there.
